@@ -1,0 +1,58 @@
+name: Build Server
+
+env:
+    ARCHIVE_NAME: server-build.tar.gz
+
+on:
+    push:
+        branches: ['master']
+        paths: ['server/**']
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: ./server
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup git key
+              uses: webfactory/ssh-agent@v0.9.0
+              with:
+                  ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+            - name: Use Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22.x
+                  cache: 'npm'
+                  cache-dependency-path: server/package-lock.json
+                  registry-url: https://npm.pkg.github.com/
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+            - run: npm ci && npm run deploy
+
+            - name: Copy Server archive to host
+              uses: appleboy/scp-action@v0.1.7
+              with:
+                  host: ${{ secrets.SERVER }}
+                  username: ${{ secrets.SERVER_USER }}
+                  key: ${{ secrets.SSH_PRIVATE_KEY }}
+                  port: ${{ secrets.SERVER_PORT }}
+                  source: ./server/build/*
+                  target: ${{ secrets.SERVER_PATH }}
+                  strip_components: 2
+                  overwrite: true
+    restart:
+        runs-on: ubuntu-latest
+        needs: [build]
+        steps:
+            - name: Restart PM2
+              uses: appleboy/ssh-action@v1.1.0
+              with:
+                  host: ${{ secrets.SERVER }}
+                  username: ${{ secrets.SERVER_USER }}
+                  key: ${{ secrets.SSH_PRIVATE_KEY }}
+                  port: ${{ secrets.SERVER_PORT }}
+                  script: cd ${{ secrets.SERVER_PATH }} && pm2 startOrGracefulReload pm2.config.js

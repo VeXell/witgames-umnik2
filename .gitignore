@@ -1,0 +1,43 @@
+node_modules/**/*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+.idea
+.vscode
+.expo
+.expo-shared
+.watchmanconfig
+.eslintcache
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env
+
+# client
+vendor
+client/build/*
+client/.expo/*
+client/node_modules
+old_client/node_modules
+
+# server
+server/dist
+server/build
+server/node_modules
+server/dev
+serverold/dist
+serverold/build
+serverold/node_modules
+
+# Release
+client/android/app/release*
