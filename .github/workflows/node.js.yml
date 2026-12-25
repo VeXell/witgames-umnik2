@@ -5,8 +5,8 @@ env:
 
 on:
     push:
-        branches: ['master']
-        paths: ['server/**']
+        branches: ["main"]
+        paths: ["server/**"]
 
 jobs:
     build:
@@ -26,7 +26,7 @@ jobs:
               uses: actions/setup-node@v4
               with:
                   node-version: 22.x
-                  cache: 'npm'
+                  cache: "npm"
                   cache-dependency-path: server/package-lock.json
                   registry-url: https://npm.pkg.github.com/
               env:
