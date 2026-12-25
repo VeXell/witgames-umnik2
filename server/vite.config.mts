@@ -43,7 +43,7 @@ export default defineConfig(({ mode }) => {
 
     return {
         build: {
-            ssr: path.resolve(import.meta.dirname, 'src/index.ts'),
+            ssr: true,
             target: 'node22',
             outDir,
             // Build directory also contains copied node_modules and pm2 config
@@ -51,11 +51,18 @@ export default defineConfig(({ mode }) => {
             minify: false,
             sourcemap: isDevelopment,
             rollupOptions: {
+                // src/env.ts is a separate entry (env.js). Bundler hoists all external requires
+                // above inlined module code, so as a chunk it is required by app.js first,
+                // before @vexell/witgames-server reads process.env
+                input: {
+                    app: path.resolve(import.meta.dirname, 'src/index.ts'),
+                    env: path.resolve(import.meta.dirname, 'src/env.ts'),
+                },
                 external: [...builtinModules, ...builtinModules.map((name) => `node:${name}`)],
                 output: {
                     // witgames-server is a CommonJS package imported by deep paths (dist/...)
                     format: 'cjs',
-                    entryFileNames: 'app.js',
+                    entryFileNames: '[name].js',
                 },
             },
         },

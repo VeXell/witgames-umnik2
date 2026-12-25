@@ -1,3 +1,5 @@
+import './env';
+
 import { EVENT_CLIENT } from '@vexell/witgames-proto/socket';
 
 import { subscribeCommonActions } from '@vexell/witgames-server/dist/actions';
