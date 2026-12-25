@@ -68,7 +68,7 @@ startGameServer<ITriviaPlayground>({
         await fetchAndUpdateQuestion();
     },
     onServerReady: () => {
-        logInfo('Server started and listen connections');
+        logInfo('Server umnik started and listen connections');
 
         setInterval(() => {
             log('Command: Update questions in memory');
