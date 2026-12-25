@@ -30,6 +30,7 @@ startGameServer<ITriviaPlayground>({
     SinglePlayground,
     MultiplayerPlayground: UmnikMultiplayer,
     TrainingPlayground,
+    allowedOrigins: ['https://play.umnikgame.ru'],
     actions: (props) => {
         const unsubscribeCommonActions = subscribeCommonActions<ITriviaPlayground>(props);
 
