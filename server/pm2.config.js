@@ -1,7 +1,7 @@
 module.exports = {
     apps: [
         {
-            name: 'umnik',
+            name: 'umnik2',
             script: './app.js',
             cwd: '/var/www/umnik/server-new/',
             instances: '1',
